@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Invoice - INV-2024-8829</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 40px;
+            background: white;
+            color: #333;
+        }
+
+        .invoice-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border: 1px solid #ddd;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+        }
+
+        .company-info h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .company-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        .invoice-meta h2 {
+            color: #e74c3c;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .invoice-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .section p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .totals {
+            margin-left: auto;
+            width: 350px;
+        }
+
+        .totals table {
+            margin-bottom: 0;
+        }
+
+        .totals td {
+            padding: 10px 15px;
+        }
+
+        .totals .label {
+            text-align: left;
+        }
+
+        .subtotal-row {
+            font-weight: 600;
+        }
+
+        .total-row {
+            background: #2c3e50;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .total-row td {
+            border: none;
+        }
+
+        .payment-terms {
+            background: #fff3cd;
+            padding: 20px;
+            border-left: 4px solid #ffc107;
+            margin-top: 30px;
+        }
+
+        .payment-terms h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .invoice-container {
+                border: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="company-info">
+                <h1>TechPro Solutions Inc.</h1>
+                <p>1234 Innovation Drive, Suite 500<br>
+                    San Francisco, CA 94102<br>
+                    Phone: (415) 555-0198<br>
+                    Email: billing@techprosolutions.com<br>
+                    Tax ID: 94-1234567</p>
+            </div>
+            <div class="invoice-meta">
+                <h2>INVOICE</h2>
+                <p><span class="label">Invoice Number:</span> INV-2024-8829<br>
+                    <span class="label">Invoice Date:</span> November 15, 2024<br>
+                    <span class="label">Due Date:</span> December 15, 2024<br>
+                    <span class="label">PO Number:</span> PO-45678
+                </p>
+            </div>
+        </div>
+
+        <!-- Bill To / Ship To -->
+        <div class="invoice-details">
+            <div class="section">
+                <h3>Bill To:</h3>
+                <p><strong>Acme Corporation</strong><br>
+                    456 Business Blvd<br>
+                    New York, NY 10001<br>
+                    Contact: John Smith<br>
+                    Email: john.smith@acmecorp.com<br>
+                    Phone: (212) 555-0147</p>
+            </div>
+            <div class="section">
+                <h3>Ship To:</h3>
+                <p><strong>Acme Corporation - East Campus</strong><br>
+                    789 Enterprise Way<br>
+                    Boston, MA 02108<br>
+                    Attn: Receiving Department<br>
+                    Phone: (617) 555-0192</p>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Item #</th>
+                    <th>Description</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-right">Unit Price</th>
+                    <th class="text-right">Discount</th>
+                    <th class="text-right">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PROD-001</td>
+                    <td><strong>Enterprise Software License</strong><br>
+                        <small>12-month subscription for 50 users</small>
+                    </td>
+                    <td class="text-center">50</td>
+                    <td class="text-right">$120.00</td>
+                    <td class="text-right">10%</td>
+                    <td class="text-right">$5,400.00</td>
+                </tr>
+                <tr>
+                    <td>SERV-102</td>
+                    <td><strong>Professional Installation Services</strong><br>
+                        <small>On-site setup and configuration</small>
+                    </td>
+                    <td class="text-center">16</td>
+                    <td class="text-right">$150.00</td>
+                    <td class="text-right">0%</td>
+                    <td class="text-right">$2,400.00</td>
+                </tr>
+                <tr>
+                    <td>SUPP-205</td>
+                    <td><strong>Premium Support Package</strong><br>
+                        <small>24/7 technical support - Annual</small>
+                    </td>
+                    <td class="text-center">1</td>
+                    <td class="text-right">$3,500.00</td>
+                    <td class="text-right">5%</td>
+                    <td class="text-right">$3,325.00</td>
+                </tr>
+                <tr>
+                    <td>TRAIN-301</td>
+                    <td><strong>Staff Training Workshop</strong><br>
+                        <small>2-day comprehensive training session</small>
+                    </td>
+                    <td class="text-center">2</td>
+                    <td class="text-right">$1,200.00</td>
+                    <td class="text-right">0%</td>
+                    <td class="text-right">$2,400.00</td>
+                </tr>
+                <tr>
+                    <td>HARD-450</td>
+                    <td><strong>Server Hardware Bundle</strong><br>
+                        <small>Dell PowerEdge R740 with accessories</small>
+                    </td>
+                    <td class="text-center">3</td>
+                    <td class="text-right">$4,500.00</td>
+                    <td class="text-right">8%</td>
+                    <td class="text-right">$12,420.00</td>
+                </tr>
+                <tr>
+                    <td>CONS-501</td>
+                    <td><strong>Consulting Services</strong><br>
+                        <small>System architecture review and optimization</small>
+                    </td>
+                    <td class="text-center">40</td>
+                    <td class="text-right">$175.00</td>
+                    <td class="text-right">0%</td>
+                    <td class="text-right">$7,000.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals">
+            <table>
+                <tr>
+                    <td class="label">Subtotal:</td>
+                    <td class="text-right">$32,945.00</td>
+                </tr>
+                <tr>
+                    <td class="label">Discount:</td>
+                    <td class="text-right">-$1,620.00</td>
+                </tr>
+                <tr class="subtotal-row">
+                    <td class="label">Subtotal after Discount:</td>
+                    <td class="text-right">$31,325.00</td>
+                </tr>
+                <tr>
+                    <td class="label">Shipping & Handling:</td>
+                    <td class="text-right">$450.00</td>
+                </tr>
+                <tr>
+                    <td class="label">Sales Tax (8.5%):</td>
+                    <td class="text-right">$2,662.63</td>
+                </tr>
+                <tr class="total-row">
+                    <td>TOTAL DUE:</td>
+                    <td class="text-right">$34,437.63</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Payment Terms -->
+        <div class="payment-terms">
+            <h3>Payment Terms & Instructions</h3>
+            <p><strong>Payment Due:</strong> Net 30 days (Due by December 15, 2024)</p>
+            <p><strong>Late Fee:</strong> 1.5% per month on overdue balance</p>
+            <p><strong>Payment Methods:</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Wire Transfer: Bank of America | Account: 1234567890 | Routing: 026009593</li>
+                <li>Check: Make payable to "TechPro Solutions Inc."</li>
+                <li>ACH: Contact billing@techprosolutions.com for details</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Thank you for your business!</strong></p>
+            <p>Questions about this invoice? Contact us at billing@techprosolutions.com or (415) 555-0198</p>
+            <p style="margin-top: 15px; font-size: 12px;">This invoice is payable in US Dollars. All sales are final
+                unless otherwise stated in your service agreement.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; padding: 20px;">
+        <button onclick="window.print()"
+            style="background: #3498db; color: white; border: none; padding: 15px 30px; font-size: 16px; cursor: pointer; border-radius: 5px;">
+            🖨️ Print/Save as PDF
+        </button>
+        <p style="margin-top: 15px; color: #666;">Use your browser's Print function (Ctrl+P / Cmd+P) and select "Save as
+            PDF"</p>
+    </div>
+</body>
+
+</html>

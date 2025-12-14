@@ -1,0 +1,10 @@
+.env
+outputs/
+ffmpeg/
+data/
+tests/
+venv/
+hubspot-data.csv
+new_data.csv
+gtm
+knowledge_base/
