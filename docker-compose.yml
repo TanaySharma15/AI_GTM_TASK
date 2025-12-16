@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: asterisk-pbx
+    ports:
+      - "5060:5060/udp"
+      - "5038:5038"
+    volumes:
+      - ./asterisk-config:/etc/asterisk
+    restart: unless-stopped
